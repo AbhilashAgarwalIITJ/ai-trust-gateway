@@ -1,0 +1,10 @@
+{
+  "tenant": "manufacturing", "name": "Manufacturing demo", "version": "manufacturing-1",
+  "terms": [
+    {"value": "Meera Rao", "category": "PERSON", "action": "tokenize"},
+    {"value": "Project Orion", "category": "PROJECT", "action": "tokenize"},
+    {"value": "Aster Components", "category": "CUSTOMER", "action": "tokenize"},
+    {"value": "unreleased acquisition plan", "category": "STRATEGY", "action": "block"},
+    {"value": "internal margin 42%", "category": "MARGIN", "action": "redact"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "tenant": "consulting", "name": "Consulting demo", "version": "consulting-1",
+  "terms": [
+    {"value": "Arun Das", "category": "PERSON", "action": "tokenize"},
+    {"value": "Cedar Retail", "category": "CUSTOMER", "action": "tokenize"},
+    {"value": "Project Orion", "category": "PROJECT", "action": "block"},
+    {"value": "unannounced bid price", "category": "BID", "action": "block"}
+  ]
+}

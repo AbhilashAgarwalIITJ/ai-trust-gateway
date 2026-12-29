@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Trust Gateway | Abhilash Agarwal</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body>
+<header><div class="brand">AT<span>G</span></div><div>AI Trust Gateway<small>Designed by Abhilash Agarwal</small></div><span id="mode" class="badge">Checking provider</span></header>
+<main>
+<section class="intro"><div class="eyebrow">CONTROL WHAT YOUR AI RECEIVES</div><h1>Useful context.<br><span>Controlled disclosure.</span></h1><p>This demonstration makes the protection boundary visible: apply a customer policy, inspect the outbound text, then restore permitted values locally.</p></section>
+<div class="notice">Synthetic-data prototype. The default provider stays offline. Detection covers configured terms and selected patterns; this is not a production DLP service.</div>
+<section class="workspace">
+<aside>
+<h2>Customer policy</h2><label for="profile">Demo profile</label><select id="profile"><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare</option><option value="consulting">Consulting</option><option value="viewer">Manufacturing / masked viewer</option><option value="custom">Configured identity</option></select>
+<label for="key">API access token</label><input id="key" type="password" autocomplete="off" value="demo-manufacturing-key"><p class="muted">Demo tokens are public examples. Never use them for real data or live-provider mode.</p>
+<button id="connect" class="secondary">Start new session</button><p id="identity" class="identity">No active session</p>
+<div class="divider"></div><h2>Try a scenario</h2><button id="example" class="scenario">Permitted task + identifiers</button><button id="blocked" class="scenario">Restricted business content</button><button id="secret" class="scenario">Credential in prompt</button>
+<div class="divider"></div><h2>Session controls</h2><button id="end" class="secondary">Delete token mappings</button><p class="muted">Mappings expire after 15 minutes. Restarting the server clears all sessions.</p>
+</aside>
+<div class="content">
+<section class="card"><div class="cardhead"><h2>1. Your request</h2><span class="pill">Inside your boundary</span></div><label class="sr-only" for="prompt">Request text</label><textarea id="prompt" spellcheck="false">Draft a reminder to Meera Rao at meera@example.invalid about Project Orion for Aster Components.</textarea><div class="actions"><label class="filelabel">Load .txt / .md<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"></label><span id="filename" class="muted">No document selected</span></div><div class="actions"><button id="analyze" class="secondary">Preview masking</button><button id="send">Run protected request</button></div></section>
+<div id="status" class="status" role="status" aria-live="polite">Start a session to begin.</div>
+<section class="metrics"><div><strong id="decision">-</strong><span>Policy decision</span></div><div><strong id="entities">0</strong><span>Detected spans</span></div><div><strong id="provider">Offline</strong><span>Provider</span></div></section>
+<section class="card"><div class="cardhead"><h2>2. Approved outbound text</h2><span class="pill safe">Before provider egress</span></div><pre id="masked">Your transformed request appears here.</pre></section>
+<section class="card"><div class="cardhead"><h2>3. Response for this user</h2><span class="pill">Local restoration</span></div><pre id="response">The offline provider echoes the transformed request to demonstrate the round trip. It does not generate an AI answer.</pre></section>
+<section class="card"><div class="cardhead"><h2>4. Audit evidence</h2><button id="audit" class="textbutton">Refresh</button></div><p class="muted">Decisions, category counts and timings. No raw prompt values or token mappings.</p><pre id="events">No events yet.</pre></section>
+</div>
+</section>
+<footer>Configurable policies · Replaceable provider adapter · Scoped restoration<br>Prototype scope: English text, literal dictionaries and selected identifier patterns. PDF, OCR, general name recognition, native-app interception and production identity are roadmap items.</footer>
+</main></body></html>

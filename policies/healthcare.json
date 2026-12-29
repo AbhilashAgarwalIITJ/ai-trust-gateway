@@ -1,0 +1,8 @@
+{
+  "tenant": "healthcare", "name": "Healthcare demo", "version": "healthcare-1",
+  "terms": [
+    {"value": "Nisha Sen", "category": "PERSON", "action": "tokenize"},
+    {"value": "PAT-1042", "category": "PATIENT_ID", "action": "tokenize"},
+    {"value": "confidential diagnosis", "category": "HEALTH", "action": "block"}
+  ]
+}
