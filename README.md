@@ -8,6 +8,10 @@ I have worked on enterprise software and, more recently, enterprise RAG and agen
 
 My approach separates customer policy, detection, transformation, provider access and local response restoration. The same core can support different customers through configuration and adapters. This repository demonstrates that design with fictional data. It does not contain customer material, employer source code or production security claims.
 
+## Industry reference
+
+[Industry landscape, standards alignment, build/buy/hybrid decision and benchmark protocol](docs/INDUSTRY_REFERENCE.md). This is a documentation-based design review, not a vendor benchmark or a compliance claim.
+
 ## Run locally
 
 Requires Python 3.12. From the repository root:
