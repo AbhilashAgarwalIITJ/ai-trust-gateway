@@ -31,3 +31,7 @@
 - **Does it understand arbitrary confidential business text?** No. Today it uses exact policy terms. Contextual classification belongs in the pilot with labeled examples.
 - **Why not just buy a tool?** I would evaluate existing client tooling first. The gateway demonstrates the required control contract; it does not predetermine the procurement answer.
 - **Where is Presidio?** It is a planned detector adapter, not something already integrated into this version.
+
+## V2 comparison
+
+Select V1 Basic, load the V1/V2 context-detection scenario and run it. Switch to V2 Advanced without restarting and run the same input; compare outbound text and the mode in the audit. Repeat with the confidentiality-block scenario. See [advanced mode](ADVANCED_MODE.md) for actual optional local integration setup.

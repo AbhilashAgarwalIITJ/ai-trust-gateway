@@ -37,3 +37,7 @@ Detector, mapping and pre-send audit failures prevent any provider call. A provi
 Run as a single local process on loopback with synthetic input. The default demo credentials are intentionally public. Host-header checks and no-store responses are useful local safeguards, not an internet-facing security architecture. A production deployment needs body-size enforcement before buffering, TLS, rate limits, private service topology, durable state and observability review.
 
 Native Claude access is a separate integration problem. A provider-side inference hook that runs after provider receipt does not implement client-side pre-provider masking. This repository does not claim to intercept native Claude.
+
+## V2 independent wrapper
+
+See [runtime modes](ADVANCED_MODE.md). The authenticated request selects V1 or V2 per request. Both paths use the same customer policy, token vault and audit. V2 adds selected context patterns and an optionally configured local Presidio Analyzer, then applies wrapper-owned masking and checks before optionally routing only transformed text through an approved local LiteLLM proxy. Failures are closed; the offline default uses no external service. Server-side production route authorization is necessary to prevent a basic-mode bypass.

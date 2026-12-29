@@ -5,13 +5,13 @@
 <header><div class="brand">AT<span>G</span></div><div>AI Trust Gateway<small>Designed by Abhilash Agarwal</small></div><span id="mode" class="badge">Checking provider</span></header>
 <main>
 <section class="intro"><div class="eyebrow">CONTROL WHAT YOUR AI RECEIVES</div><h1>Useful context.<br><span>Controlled disclosure.</span></h1><p>This demonstration makes the protection boundary visible: apply a customer policy, inspect the outbound text, then restore permitted values locally.</p></section>
-<div class="notice">Synthetic-data prototype. The default provider stays offline. Detection covers configured terms and selected patterns; this is not a production DLP service.</div>
+<div class="notice">Synthetic-data prototype. The default provider stays offline. V1 uses baseline rules; V2 adds a synthetic context pack and optional configured local integrations. Neither mode is a production DLP service.</div>
 <section class="workspace">
 <aside>
-<h2>Customer policy</h2><label for="profile">Demo profile</label><select id="profile"><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare</option><option value="consulting">Consulting</option><option value="viewer">Manufacturing / masked viewer</option><option value="custom">Configured identity</option></select>
+<h2>Runtime MVP mode</h2><label for="mvp-mode">Choose protection engine</label><select id="mvp-mode"><option value="basic">V1 — Basic</option><option value="advanced">V2 — Advanced</option></select><p id="mode-detail" class="muted">Checking available integrations…</p><div class="divider"></div><h2>Customer policy</h2><label for="profile">Demo profile</label><select id="profile"><option value="manufacturing">Manufacturing</option><option value="healthcare">Healthcare</option><option value="consulting">Consulting</option><option value="viewer">Manufacturing / masked viewer</option><option value="custom">Configured identity</option></select>
 <label for="key">API access token</label><input id="key" type="password" autocomplete="off" value="demo-manufacturing-key"><p class="muted">Demo tokens are public examples. Never use them for real data or live-provider mode.</p>
 <button id="connect" class="secondary">Start new session</button><p id="identity" class="identity">No active session</p>
-<div class="divider"></div><h2>Try a scenario</h2><button id="example" class="scenario">Permitted task + identifiers</button><button id="blocked" class="scenario">Restricted business content</button><button id="secret" class="scenario">Credential in prompt</button>
+<div class="divider"></div><h2>Try a scenario</h2><button id="example" class="scenario">Permitted task + identifiers</button><button id="blocked" class="scenario">Restricted business content</button><button id="secret" class="scenario">Credential in prompt</button><button id="advanced-example" class="scenario">Compare V1 / V2 context detection</button><button id="advanced-block" class="scenario">Compare V1 / V2 confidentiality block</button>
 <div class="divider"></div><h2>Session controls</h2><button id="end" class="secondary">Delete token mappings</button><p class="muted">Mappings expire after 15 minutes. Restarting the server clears all sessions.</p>
 </aside>
 <div class="content">
@@ -23,5 +23,5 @@
 <section class="card"><div class="cardhead"><h2>4. Audit evidence</h2><button id="audit" class="textbutton">Refresh</button></div><p class="muted">Decisions, category counts and timings. No raw prompt values or token mappings.</p><pre id="events">No events yet.</pre></section>
 </div>
 </section>
-<footer>Configurable policies · Replaceable provider adapter · Scoped restoration<br>Prototype scope: English text, literal dictionaries and selected identifier patterns. PDF, OCR, general name recognition, native-app interception and production identity are roadmap items.</footer>
+<footer>Configurable policies · Replaceable provider adapter · Scoped restoration<br>Prototype scope: English text, literal dictionaries and selected identifier patterns. V2 can use a configured local Presidio Analyzer. PDF, OCR, native-app interception and production identity remain roadmap items.</footer>
 </main></body></html>

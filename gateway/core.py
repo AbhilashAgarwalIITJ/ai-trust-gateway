@@ -194,8 +194,9 @@ class MockProvider:
 
 
 class Gateway:
-    def __init__(self, policies, provider=None, detector=None, vault=None, audit=None):
+    def __init__(self, policies, provider=None, detector=None, vault=None, audit=None, mode="basic"):
         self.policies = policies
+        self.mode = mode
         self.provider = provider or MockProvider()
         self.detector = detector or RuleDetector()
         self.vault = vault or MemoryVault()
@@ -204,7 +205,7 @@ class Gateway:
     def _scan(self, text, policy):
         matches = self.detector.detect(text, policy)
         for m in matches:
-            if not (0 <= m.start < m.end <= len(text)) or m.action not in {'block','redact','tokenize'}:
+            if not (0 <= m.start < m.end <= len(text)) or not re.fullmatch(r'[A-Z_]{1,30}',m.category) or m.action not in {'block','redact','tokenize'}:
                 raise Rejected('invalid_detector_result')
         return matches
 
@@ -214,7 +215,7 @@ class Gateway:
         policy = self.policies.get(principal.tenant)
         if policy is None:
             raise Rejected('policy_unavailable')
-        event = {'request_id':correlation,'policy_version':policy['version'],'provider':self.provider.name if send else 'none','action':'blocked'}
+        event = {'request_id':correlation,'mode':self.mode,'policy_version':policy['version'],'provider':self.provider.name if send else 'none','action':'blocked'}
         try:
             self.vault.check(principal, sid)
             if not isinstance(text,str) or not 1 <= len(text) <= 50000:
@@ -261,7 +262,7 @@ class Gateway:
                     raise Rejected('output_policy_block')
                 response=self.vault.restore(principal,sid,output,allowed)
             self.audit.emit(principal,{**event,'action':action,'elapsed_ms':round((time.monotonic()-start)*1000,2)})
-            return {'request_id':correlation,'action':action,'policy_version':policy['version'],'categories':counts,'sanitized_text':sanitized,'response':response,'provider':self.provider.name if send else 'none','restoration_allowed':principal.can_restore}
+            return {'request_id':correlation,'mode':self.mode,'action':action,'policy_version':policy['version'],'categories':counts,'sanitized_text':sanitized,'response':response,'provider':self.provider.name if send else 'none','restoration_allowed':principal.can_restore}
         except Exception as exc:
             code=exc.code if isinstance(exc,Rejected) else 'processing_unavailable'
             try:self.audit.emit(principal,{**event,'reason':code,'elapsed_ms':round((time.monotonic()-start)*1000,2)})

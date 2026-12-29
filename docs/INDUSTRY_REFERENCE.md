@@ -21,6 +21,14 @@ These offerings are complementary or adjacent, not necessarily equivalent substi
 | [Limina / Private AI](https://docs.private-ai.com/latest/reidentify-text) | Entity removal and re-identification | In-boundary deployment, supported formats, authorization and confidentiality coverage |
 | [Presidio](https://presidio.dataprivacystack.org/) | Extensible detection/anonymization | Domain-specific detection, accuracy, language coverage, parsing and operations |
 
+## Direct architectural alternatives
+
+- [LiteLLM + Presidio](https://presidio.dataprivacystack.org/samples/docker/litellm/) documents end-to-end masking and restoration. I would reuse the gateway and authorized local detector capabilities instead of building another general LLM router.
+- [PrivAiTe](https://github.com/crp4222/PrivAiTe) and [MaskFlow](https://github.com/maskflow/maskflow) document self-hosted reversible masking proxies. Their licensing, deployment, maturity and control coverage need evaluation.
+- [LiteLLM Enterprise](https://docs.litellm.ai/docs/enterprise) has commercial features. Verify exact licenses and features before packaging or redistribution. [Presidio](https://presidio.dataprivacystack.org/project_transition/) remains MIT-licensed.
+
+I prefer an independent policy wrapper over maintaining a fork. The value hypothesis is configurable domain classifications, safe restoration, customer deployment and evidence packs; these are not unique claims. The V2 path implements real loopback service adapters and an offline context-policy example; see [advanced mode](ADVANCED_MODE.md). No vendor benchmark is asserted.
+
 ## Decision strategy
 
 - **Reuse:** establish whether existing enterprise controls can satisfy every required route and policy.
@@ -53,7 +61,7 @@ This is design alignment, not a claim of compliance or certification. Scope, app
 
 ## Current maturity and next steps
 
-This local prototype demonstrates configuration, selected text-pattern detection, blocking/tokenization/redaction, a provider adapter, scoped in-memory mappings, an offline echo, a simulated Claude HTTP contract, and metadata-only in-memory audit. The original suite passed 39 automated mechanics tests. It is not a test of detection accuracy or live model behavior. Supported documents are UTF-8 text and Markdown.
+This local prototype demonstrates configuration, selected text-pattern detection, blocking/tokenization/redaction, a provider adapter, scoped in-memory mappings, an offline echo, a simulated Claude HTTP contract, and metadata-only in-memory audit. The original suite passed 39 automated mechanics tests; with V2 the suite has 53, including simulated HTTP contracts and runtime switching. It is not a test of detection accuracy or live model behavior. Supported documents are UTF-8 text and Markdown.
 
 The next steps are an evaluated contextual detector, complete payload and document handling, enterprise identity, durable protected mapping/audit, deployment isolation, live approved provider validation and independent evaluation. Native application enforcement, OCR, broad multilingual detection and a multi-tenant hosted offering remain separate work. Reuse policy interfaces, provider adapter contracts, deployable templates and evidence packs, rather than building a general-purpose DLP suite.
 

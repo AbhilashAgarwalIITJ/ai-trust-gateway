@@ -4,8 +4,8 @@ I would progress through evidence gates instead of expanding the prototype in ev
 
 | Stage | Deliverables | Evidence to move on |
 | --- | --- | --- |
-| Current local prototype | Text policies, scoped tokens, local UI, offline provider and optional live adapter | Automated tests and visible outbound payload |
-| Client discovery | Access map, trust boundary, approved data categories, file scope and labeled corpus | Feasible interception and agreed business task |
+| Current local prototype | V1/V2 switch, context pack, scoped tokens, offline providers and optional real local service adapters | Automated tests and visible outbound payload |
+| Open-source stack evaluation | Access map, trust boundary, licenses, actual Presidio/LiteLLM trial, data classes and labeled corpus | Feasible interception and agreed business task |
 | Controlled pilot | Enterprise identity, evaluated detector, text-native PDF parser, durable audit, client key/store integration | Per-class detection/utility results, egress checks and authorization tests |
 | Production readiness | Threat model, security review, network controls, resilience, monitoring, recovery and support | Client security/UAT acceptance and operations handover |
 | Reusable delivery accelerator | Policy templates, deployment automation, provider adapters and regression packs | Repeatability across distinct customer scenarios without data or policy leakage |

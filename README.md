@@ -2,7 +2,7 @@
 
 **A configurable data-protection gateway for AI applications.**
 
-Designed by **Abhilash Agarwal**. Local-first, AI-assisted prototype, version 0.1.0.
+Designed by **Abhilash Agarwal**. Local-first, AI-assisted prototype, version 0.2.0.
 
 I have worked on enterprise software and, more recently, enterprise RAG and agentic AI through JedAI and Chipstack. In this project, I am applying that experience to a practical question: **how do we give an AI assistant useful context while controlling what crosses the provider boundary?**
 
@@ -11,6 +11,14 @@ My approach separates customer policy, detection, transformation, provider acces
 ## Industry reference
 
 [Industry landscape, standards alignment, build/buy/hybrid decision and benchmark protocol](docs/INDUSTRY_REFERENCE.md). This is a documentation-based design review, not a vendor benchmark or a compliance claim.
+
+## Runtime modes (V1 / V2)
+
+- **V1 Basic:** original patterns and dictionaries, original offline demonstration.
+- **V2 Advanced:** baseline rules plus a synthetic domain/context policy pack, optional local Presidio Analyzer, optional authenticated local LiteLLM gateway.
+- The selector changes mode per request while the server is running. Offline is the default for both. No vendor services are needed for the synthetic comparison.
+- Select the comparison scenarios to see employee/case identifiers masked and an unreleased-roadmap phrase blocked in V2. The audit includes the selected mode.
+- [Setup, modes, actual integration configuration and comparison protocol](docs/ADVANCED_MODE.md). Actual local services and live inference were not exercised; simulated HTTP transports verify adapter contracts.
 
 ## Run locally
 
@@ -57,7 +65,7 @@ python -m unittest discover -s tests -v
 
 The offline response is a deterministic echo, not an LLM-generated answer. This deliberately makes the trust boundary visible without API cost or data transfer.
 
-## What works today
+## What works today (shared baseline and V2 additions)
 
 | Capability | Implementation |
 | --- | --- |
@@ -90,7 +98,7 @@ flowchart TD
   M --> R
 ```
 
-`gateway/core.py` contains the policy pipeline and adapter interfaces. `gateway/providers.py` contains the optional live integration. `gateway/app.py` binds authentication to customer policies. The UI does not get to choose a tenant by adding a request field.
+`gateway/core.py` contains the policy pipeline and adapter interfaces. `gateway/providers.py` contains the optional live integration. `gateway/app.py` binds authentication to customer policies. The UI does not get to choose a tenant by adding a request field. It can select the demo mode per request; production requires server-enforced mode authorization.
 
 ## Reuse for another customer
 
@@ -119,7 +127,7 @@ Do not commit credentials. Live mode refuses the default demo identity configura
 
 ## Limits I would address before a customer pilot
 
-- No general name/entity model, semantic confidentiality classifier, broad language support, comprehensive financial identifiers or guaranteed leakage detection.
+- Only an optional local Presidio Analyzer adapter; no validated general name/entity model, semantic confidentiality classifier, broad language support, comprehensive financial identifiers or guaranteed leakage detection.
 - No native Claude browser/desktop interception, endpoint enforcement, connector/RAG integration or direct-access bypass prevention.
 - No PDF, OCR, images, Office documents, rich-content redaction or file reconstruction. Text is limited to 50,000 characters; UI files to 50 KB.
 - No durable audit, external key manager, SSO, enterprise authorization, production rate limits, distributed store, high availability or compliance certification.
@@ -143,6 +151,6 @@ Copyright (c) 2026 Abhilash Agarwal. All rights reserved. No open-source license
 - [FastAPI security](https://fastapi.tiangolo.com/tutorial/security/first-steps/)
 - [Cryptography Fernet](https://cryptography.io/en/latest/fernet/)
 - [HTTPX timeouts](https://www.python-httpx.org/advanced/timeouts/)
-- [Presidio](https://presidio.dataprivacystack.org/) - candidate integration, not installed or implemented here
+- [Presidio](https://presidio.dataprivacystack.org/) - optional local Analyzer REST adapter; service not run in validation
 
 Design references were reviewed on 29 December 2026. Dependency versions are pinned to the environment used for local validation; production adoption requires its own dependency and security review.
